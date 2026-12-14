@@ -25,8 +25,9 @@ jobs:
           GH_REPO="buildozer"
           pip install "git+https://${GH_HOST}/${GH_ORG}/${GH_REPO}.git" cython==0.29.36
 
-      - name: Build with Buildozer
+      - name: Patch build-tools version and Build APK
         run: |
+          python -c "import buildozer, os; p = os.path.join(os.path.dirname(buildozer.__file__), 'targets', 'android.py'); s = open(p).read().replace('38.0.0-rc1', '34.0.0'); open(p, 'w').write(s)"
           yes | buildozer -v android debug
 
       - name: Upload APK
