@@ -11,7 +11,11 @@ orientation = landscape
 fullscreen = 1
 android.api = 33
 android.minapi = 21
-android.build_tools = 34.0.0
+android.ndk = 25b
+android.sdk_path = /usr/local/lib/android/sdk
+android.ndk_path = /usr/local/lib/android/sdk/ndk/25.2.9519653
+android.skip_update = True
+android.accept_sdk_license = True
 android.archs = arm64-v8a
 
 [buildozer]
