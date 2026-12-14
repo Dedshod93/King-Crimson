@@ -28,13 +28,10 @@ jobs:
       - name: Setup SDK and Build APK
         run: |
           yes | buildozer -v android debug || true
-          find /home/runner -name "sdkmanager" -type f | while read sdk; do
-            if [ ! -f "${sdk}.real" ]; then
-              mv "$sdk" "${sdk}.real"
-              printf '#!/usr/bin/env python3\nimport os, sys\nargs = [a.replace("38.0.0-rc1", "34.0.0") for a in sys.argv[1:]]\nos.execv("%s.real", ["%s.real"] + args)\n' "$sdk" "$sdk" > "$sdk"
-              chmod +x "$sdk"
-            fi
-          done
+          SDK_DIR="/home/runner/.buildozer/android/platform/android-sdk"
+          SDK_MGR="$SDK_DIR/tools/bin/sdkmanager"
+          yes | "$SDK_MGR" --sdk_root="$SDK_DIR" "build-tools;34.0.0"
+          ln -sfn "$SDK_DIR/build-tools/34.0.0" "$SDK_DIR/build-tools/38.0.0-rc1"
           yes | buildozer -v android debug
 
       - name: Upload APK
