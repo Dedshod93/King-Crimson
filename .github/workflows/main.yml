@@ -27,18 +27,14 @@ jobs:
 
       - name: Setup SDK and Build APK
         run: |
-          yes | buildozer android update || true
-          python3 -c '
-          import os, shutil
-          sdk = os.path.expanduser("~/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager")
-          real = sdk + ".real"
-          if os.path.exists(sdk) and not os.path.exists(real):
-              shutil.move(sdk, real)
-              code = "#!/usr/bin/env python3\nimport os, sys\nargs = [a.replace(\"38.0.0-rc1\", \"34.0.0\") for a in sys.argv[1:]]\nos.execv(\"" + real + "\", [\"" + real + "\"] + args)\n"
-              with open(sdk, "w") as f:
-                  f.write(code)
-              os.chmod(sdk, 0o755)
-          '
+          yes | buildozer -v android debug || true
+          find /home/runner -name "sdkmanager" -type f | while read sdk; do
+            if [ ! -f "${sdk}.real" ]; then
+              mv "$sdk" "${sdk}.real"
+              printf '#!/usr/bin/env python3\nimport os, sys\nargs = [a.replace("38.0.0-rc1", "34.0.0") for a in sys.argv[1:]]\nos.execv("%s.real", ["%s.real"] + args)\n' "$sdk" "$sdk" > "$sdk"
+              chmod +x "$sdk"
+            fi
+          done
           yes | buildozer -v android debug
 
       - name: Upload APK
