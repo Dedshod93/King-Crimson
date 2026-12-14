@@ -30,6 +30,7 @@ jobs:
 
       - name: Build APK
         run: |
+          sudo ln -sfn /usr/local/lib/android/sdk/cmdline-tools/latest /usr/local/lib/android/sdk/tools
           yes | buildozer -v android debug
 
       - name: Upload APK
