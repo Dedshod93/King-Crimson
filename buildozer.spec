@@ -5,7 +5,7 @@ package.domain = org.test
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas
 version = 0.1
-requirements = python3,pygame,numpy
+requirements = python3,pygame,numpy==1.26.4
 icon.filename = %(source.dir)s/icon.png
 orientation = landscape
 fullscreen = 1
